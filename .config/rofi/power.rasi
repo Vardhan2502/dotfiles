@@ -1,0 +1,63 @@
+* {
+    bg:      #18181bf2;
+    bg-alt:  #27272a;
+    fg:      #ffffff;
+    muted:   #71717a;
+    accent:  #75f1fa;
+    font:    "JetBrainsMono Nerd Font Propo 11";
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    location: center;
+    width: 280px;
+    padding: 14px;
+    background-color: @bg;
+    border: 1px;
+    border-color: #3f3f46;
+    border-radius: 20px;
+}
+
+mainbox {
+    children: [ inputbar, listview ];
+    spacing: 12px;
+}
+
+inputbar {
+    padding: 8px 14px;
+    border-radius: 12px;
+    background-color: @bg-alt;
+    children: [ prompt, entry ];
+    spacing: 8px;
+}
+
+prompt { text-color: @accent; }
+
+entry {
+    placeholder: "Type to filter";
+    placeholder-color: @muted;
+}
+
+listview {
+    lines: 4;
+    columns: 1;
+    fixed-height: false;
+    spacing: 6px;
+    scrollbar: false;
+}
+
+element {
+    padding: 10px 14px;
+    border-radius: 12px;
+}
+
+element selected.normal {
+    background-color: @bg-alt;
+    text-color: @accent;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color: inherit;
+}

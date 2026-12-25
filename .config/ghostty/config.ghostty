@@ -1,0 +1,13 @@
+theme = TokyoNight
+font-family = JetBrainsMono Nerd Font
+font-size = 13
+
+# see-through; Hyprland's blur handles the frosted look
+background-opacity = 0.75
+
+window-padding-x = 24
+window-padding-y = 20
+window-decoration = none
+
+cursor-style = block
+cursor-style-blink = false

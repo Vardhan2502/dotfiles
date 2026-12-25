@@ -1,0 +1,74 @@
+(defpoll title  :interval "2s" `~/.config/eww/music.sh title`)
+(defpoll artist :interval "2s" `~/.config/eww/music.sh artist`)
+(defpoll album  :interval "2s" `~/.config/eww/music.sh album`)
+(defpoll art    :interval "2s" `~/.config/eww/music.sh art`)
+(defpoll icon   :interval "1s" `~/.config/eww/music.sh icon`)
+
+(defwindow music
+  :monitor 0
+  :geometry (geometry :x "40px" :y "20px" :width "360px" :height "110px" :anchor "top left")
+  :stacking "bg"
+  :exclusive false
+  :focusable false
+  :namespace "eww-music"
+  (box :class "card" :orientation "h" :space-evenly false :spacing 14
+    (eventbox :onclick "~/.config/eww/music.sh open" :cursor "pointer" :valign "center" :halign "start"
+      (box :class "art" :style "background-image: url('${art}');"))
+    (box :orientation "v" :space-evenly false :valign "center" :hexpand true :spacing 4
+      (label :class "title" :text title :limit-width 24 :halign "start")
+      (label :class "artist" :text artist :limit-width 26 :halign "start")
+      (label :class "album" :text album :limit-width 26 :halign "start")
+      (box :orientation "h" :space-evenly false :spacing 6 :halign "start"
+        (button :onclick "~/.config/eww/music.sh prev" "⏮")
+        (button :onclick "~/.config/eww/music.sh toggle" icon)
+        (button :onclick "~/.config/eww/music.sh next" "⏭")))))
+
+;; ---------- fullscreen lyrics ----------
+
+(defpoll now :interval "250ms" :initial '{"sel":0}'
+  `cat /tmp/lyrics/now.json 2>/dev/null || echo '{"sel":0}'`)
+
+(defwidget lyric-block [a0 a1 a2 a3 a4]
+  (box :orientation "v" :space-evenly false :spacing 22 :valign "center" :halign "start" :width 700
+    (label :class "lyr-far"  :text a0 :xalign 0 :halign "start" :wrap true :limit-width 40)
+    (label :class "lyr-near" :text a1 :xalign 0 :halign "start" :wrap true :limit-width 34)
+    (label :class "lyr-cur"  :text a2 :xalign 0 :halign "start" :wrap true :limit-width 24
+           :style "text-shadow: 0 0 30px rgba(${now.rgb}, 0.9), 0 0 80px rgba(${now.rgb}, 0.5);")
+    (label :class "lyr-near" :text a3 :xalign 0 :halign "start" :wrap true :limit-width 34)
+    (label :class "lyr-far"  :text a4 :xalign 0 :halign "start" :wrap true :limit-width 40)))
+
+(defwindow lyrics
+  :monitor 0
+  :geometry (geometry :x "0px" :y "0px" :width "100%" :height "100%" :anchor "center")
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  :namespace "eww-lyrics"
+  (eventbox :onclick "~/.config/eww/lyrics-toggle.sh"
+    (overlay
+      (box :class "lyr-bg" :hexpand true :vexpand true
+           :style "background-image: url('${now.bg}');")
+      (box :class "lyr-dim")
+      (box :halign "center" :valign "center" :orientation "h" :space-evenly false :spacing 110
+        (box :orientation "v" :space-evenly false :spacing 18 :valign "center" :halign "center"
+          (box :class "lyr-cover"
+               :style "background-image: url('${now.cover}'); box-shadow: 0 25px 90px rgba(${now.rgb}, 0.55);")
+          (label :class "lyr-title" :text "${now.title}" :limit-width 26)
+          (label :class "lyr-artist" :text "${now.artist}" :limit-width 30))
+        (stack :selected "${now.sel}" :transition "crossfade" :same-size true
+          (lyric-block :a0 "${now.e0}" :a1 "${now.e1}" :a2 "${now.e2}" :a3 "${now.e3}" :a4 "${now.e4}")
+          (lyric-block :a0 "${now.o0}" :a1 "${now.o1}" :a2 "${now.o2}" :a3 "${now.o3}" :a4 "${now.o4}"))))))
+
+(defpoll spin :interval "100ms" :initial "⠋" `~/.config/eww/spinner.sh`)
+
+(defwindow splash
+  :monitor 0
+  :geometry (geometry :x "0px" :y "0px" :width "100%" :height "100%" :anchor "center")
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  :namespace "eww-splash"
+  (box :class "splash-bg" :hexpand true :vexpand true
+    (box :orientation "v" :space-evenly false :valign "center" :halign "center" :spacing 14
+      (label :class "splash-spin" :text spin)
+      (label :class "splash-text" :text "Starting up…"))))

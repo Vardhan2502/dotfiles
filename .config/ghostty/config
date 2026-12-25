@@ -1,0 +1,2 @@
+command = /bin/bash
+command = /usr/bin/fish --login --interactive

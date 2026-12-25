@@ -1,0 +1,11 @@
+android-studio
+bochs
+eww
+hyprmod
+magiskboot-bin
+spotify
+vysor-bin
+yay-bin
+yay-bin-debug
+zen-browser-bin
+zscroll-git

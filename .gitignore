@@ -1,0 +1,41 @@
+# Secrets & credentials
+.env
+.env.*
+*.key
+*.pem
+id_rsa*
+id_ed25519*
+.netrc
+.ssh/
+.gnupg/
+.config/gh/
+*token*
+*secret*
+*credential*
+*password*
+
+# Backups, logs & build/runtime junk
+*.bak
+*.log
+__pycache__/
+*.pyc
+node_modules/
+
+# Shell histories & transient state
+fish_history
+fish_variables
+.bash_history
+.cache/
+.local/share/
+.local/state/
+
+# Browser & editor user data
+.config/zen/
+.config/mozilla/
+.mozilla/
+*chromium*
+*google-chrome*
+.config/Code*/
+
+# Large media
+background.jpg
