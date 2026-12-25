@@ -45,7 +45,6 @@ local launcher        = "rofi -show drun -show-icons -theme " .. os.getenv("HOME
 -------------------
 
 hl.on("hyprland.start", function()
-  hl.exec_cmd("/home/vardhan/.config/eww/splash.sh")
   hl.exec_cmd("waybar")
   hl.exec_cmd("eww open music")
   hl.exec_cmd("sh -c '$HOME/.config/hypr/wallpaper.sh --restore'")

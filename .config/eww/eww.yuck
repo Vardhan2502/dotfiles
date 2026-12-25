@@ -58,17 +58,3 @@
         (stack :selected "${now.sel}" :transition "crossfade" :same-size true
           (lyric-block :a0 "${now.e0}" :a1 "${now.e1}" :a2 "${now.e2}" :a3 "${now.e3}" :a4 "${now.e4}")
           (lyric-block :a0 "${now.o0}" :a1 "${now.o1}" :a2 "${now.o2}" :a3 "${now.o3}" :a4 "${now.o4}"))))))
-
-(defpoll spin :interval "100ms" :initial "⠋" `~/.config/eww/spinner.sh`)
-
-(defwindow splash
-  :monitor 0
-  :geometry (geometry :x "0px" :y "0px" :width "100%" :height "100%" :anchor "center")
-  :stacking "overlay"
-  :exclusive false
-  :focusable false
-  :namespace "eww-splash"
-  (box :class "splash-bg" :hexpand true :vexpand true
-    (box :orientation "v" :space-evenly false :valign "center" :halign "center" :spacing 14
-      (label :class "splash-spin" :text spin)
-      (label :class "splash-text" :text "Starting up…"))))

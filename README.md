@@ -7,7 +7,7 @@ All files are plain copies (no symlinks, no GNU Stow, no bare repo).
 
 - `.config/hypr/` — Hyprland Lua config, wallpaper script, `hyprpaper.conf`
 - `.config/waybar/` — Waybar config, stylesheet, and helper scripts
-- `.config/eww/` — Eww widgets (`music`, `lyrics`, `splash`), scripts, and `lyrics.py`
+- `.config/eww/` — Eww widgets (`music`, `lyrics`), scripts, and `lyrics.py`
 - `.config/rofi/` — Rofi `.rasi` themes
 - `.config/fish/` — `config.fish` (`functions/` and `conf.d/` included; `fish_history` and `fish_variables` excluded)
 - `.config/kitty/`, `.config/ghostty/`, `.config/mako/`, `.config/qt6ct/` — app configs
