@@ -100,6 +100,7 @@ HOME_DIRS = [
     ".config/mako",
     ".config/fastfetch",
     ".config/qt6ct",
+    ".config/autostart",
 ]
 for rel in HOME_DIRS:
     copy_tree(HOME / rel, REPO / rel)
@@ -124,7 +125,7 @@ for rel in HOME_FILES:
 # System configs (world-readable only)
 SYSTEM_DIRS = [
     "/etc/sddm.conf.d",
-    "/etc/systemd/system/ollama.service.d",
+    "/etc/systemd/journald.conf.d",
     "/etc/tmpfiles.d",
 ]
 for sp in SYSTEM_DIRS:
@@ -132,6 +133,7 @@ for sp in SYSTEM_DIRS:
 
 SYSTEM_FILES = [
     "/etc/sysctl.d/20-quiet-console.conf",
+    "/etc/sysctl.d/99-laptop-tuning.conf",
     "/etc/pacman.conf",
     "/etc/mkinitcpio.conf",
 ]

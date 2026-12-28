@@ -67,7 +67,7 @@
   },
 
     "custom/music-title": {
-    "exec": "$HOME/.config/waybar/musicbar.sh title",
+    "exec": "$HOME/.config/waybar/musicbar-listen.py title",
     "format": "{}",
     "escape": true,
     "tooltip": false,
@@ -76,24 +76,21 @@
 
   
     "custom/music-prev": {
-    "exec": "$HOME/.config/waybar/musicbar.sh btn prev",
-    "interval": 1,
+    "exec": "$HOME/.config/waybar/musicbar-listen.py btn prev",
     "format": "{}",
     "tooltip": false,
     "on-click": "$HOME/.config/waybar/musicbar.sh prev"
   },
 
   "custom/music-play": {
-    "exec": "$HOME/.config/waybar/musicbar.sh btn play",
-    "interval": 1,
+    "exec": "$HOME/.config/waybar/musicbar-listen.py btn play",
     "format": "{}",
     "tooltip": false,
     "on-click": "$HOME/.config/waybar/musicbar.sh toggle"
   },
 
   "custom/music-next": {
-    "exec": "$HOME/.config/waybar/musicbar.sh btn next",
-    "interval": 1,
+    "exec": "$HOME/.config/waybar/musicbar-listen.py btn next",
     "format": "{}",
     "tooltip": false,
     "on-click": "$HOME/.config/waybar/musicbar.sh next"

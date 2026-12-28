@@ -13,7 +13,6 @@ chromium
 code
 cups
 cups-pk-helper
-dunst
 efibootmgr
 exfatprogs
 fastfetch
@@ -55,7 +54,6 @@ linux
 linux-firmware
 linux-lts
 loupe
-mako
 mkinitcpio
 mpv
 nano
@@ -105,6 +103,8 @@ qemu-ui-gtk
 qt6ct
 quickshell
 rofi
+rsync
+rtkit
 scrcpy
 sddm
 slurp

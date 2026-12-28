@@ -1,8 +1,5 @@
-(defpoll title  :interval "2s" `~/.config/eww/music.sh title`)
-(defpoll artist :interval "2s" `~/.config/eww/music.sh artist`)
-(defpoll album  :interval "2s" `~/.config/eww/music.sh album`)
-(defpoll art    :interval "2s" `~/.config/eww/music.sh art`)
-(defpoll icon   :interval "1s" `~/.config/eww/music.sh icon`)
+(deflisten music_state :initial '{"title":"Press play to start","artist":"","album":"","art":"/home/vardhan/.local/share/icons/music.png","icon":"▶"}'
+  `~/.config/eww/music-listen.py`)
 
 (defwindow music
   :monitor 0
@@ -13,20 +10,20 @@
   :namespace "eww-music"
   (box :class "card" :orientation "h" :space-evenly false :spacing 14
     (eventbox :onclick "~/.config/eww/music.sh open" :cursor "pointer" :valign "center" :halign "start"
-      (box :class "art" :style "background-image: url('${art}');"))
+      (box :class "art" :style "background-image: url('${music_state.art}');"))
     (box :orientation "v" :space-evenly false :valign "center" :hexpand true :spacing 4
-      (label :class "title" :text title :limit-width 24 :halign "start")
-      (label :class "artist" :text artist :limit-width 26 :halign "start")
-      (label :class "album" :text album :limit-width 26 :halign "start")
+      (label :class "title" :text "${music_state.title}" :limit-width 24 :halign "start")
+      (label :class "artist" :text "${music_state.artist}" :limit-width 26 :halign "start")
+      (label :class "album" :text "${music_state.album}" :limit-width 26 :halign "start")
       (box :orientation "h" :space-evenly false :spacing 6 :halign "start"
         (button :onclick "~/.config/eww/music.sh prev" "⏮")
-        (button :onclick "~/.config/eww/music.sh toggle" icon)
+        (button :onclick "~/.config/eww/music.sh toggle" "${music_state.icon}")
         (button :onclick "~/.config/eww/music.sh next" "⏭")))))
 
 ;; ---------- fullscreen lyrics ----------
 
-(defpoll now :interval "250ms" :initial '{"sel":0}'
-  `cat /tmp/lyrics/now.json 2>/dev/null || echo '{"sel":0}'`)
+(deflisten now :initial '{"sel":0}'
+  `~/.config/eww/now-listen.py`)
 
 (defwidget lyric-block [a0 a1 a2 a3 a4]
   (box :orientation "v" :space-evenly false :spacing 22 :valign "center" :halign "start" :width 700
