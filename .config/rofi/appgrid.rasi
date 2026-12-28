@@ -1,71 +1,126 @@
+configuration {
+    modi:                    "drun";
+    show-icons:              true;
+    icon-theme:              "Papirus-Dark";
+    display-drun:            "󰍉";
+    drun-display-format:     "{name}";
+    drun-match-fields:       "name,generic,exec,categories";
+    drun-use-desktop-cache:  true;
+    drun-show-actions:       false;
+    matching:                "fuzzy";
+    sort:                    true;
+    sorting-method:          "fzf";
+    hover-select:            true;
+    me-select-entry:         "";
+    me-accept-entry:         "MousePrimary";
+    click-to-exit:           true;
+    steal-focus:             true;
+    threads:                 0;
+}
+
 * {
-    bg:      #18181bf2;
-    bg-alt:  #27272a;
-    fg:      #ffffff;
-    muted:   #71717a;
-    accent:  #75f1fa;
-    font:    "JetBrainsMono Nerd Font Propo 11";
+    bg:          #141418f5;
+    surface:     #202026;
+    surface-alt: #282831;
+    border-col:  #30303a;
+    fg:          #f4f4f5;
+    muted:       #71717a;
+    accent:      #75f1fa;
+    accent-soft: #75f1fa18;
+    accent-rim:  #75f1fa7a;
+
+    font:             "JetBrainsMono Nerd Font Propo 10.5";
     background-color: transparent;
-    text-color: @fg;
+    text-color:       @fg;
 }
 
 window {
-    fullscreen: false;
-    location: center;
-    width: 720px;
-    padding: 16px;
+    location:         center;
+    width:            780px;
+    padding:          18px;
     background-color: @bg;
-    border: 1px;
-    border-color: #3f3f46;
-    border-radius: 20px;
+    border:           1px;
+    border-color:     @border-col;
+    border-radius:    22px;
 }
 
 mainbox {
     children: [ inputbar, listview ];
-    spacing: 16px;
+    spacing:  16px;
 }
 
 inputbar {
-    padding: 10px 16px;
-    border-radius: 14px;
-    background-color: @bg-alt;
-    children: [ prompt, entry ];
-    spacing: 10px;
+    padding:          11px 16px;
+    border-radius:    14px;
+    background-color: @surface;
+    border:           1px;
+    border-color:     #2d2d36;
+    children:         [ prompt, entry, num-filtered-rows ];
+    spacing:          12px;
 }
 
-prompt { text-color: @accent; }
+prompt {
+    text-color: @accent;
+    font:       "JetBrainsMono Nerd Font Propo 13";
+}
 
 entry {
-    placeholder: "Search apps...";
+    placeholder:       "Search apps...";
     placeholder-color: @muted;
+    text-color:        @fg;
+    vertical-align:    0.5;
+    font:              "JetBrainsMono Nerd Font Propo 11";
+}
+
+num-filtered-rows {
+    text-color:     @muted;
+    vertical-align: 0.5;
+    font:           "JetBrainsMono Nerd Font Propo 9.5";
 }
 
 listview {
-    columns: 4;
-    lines: 3;
+    columns:       5;
+    lines:         3;
     fixed-columns: true;
-    fixed-height: true;
-    spacing: 10px;
-    scrollbar: false;
+    fixed-height:  true;
+    cycle:         true;
+    scrollbar:     false;
+    spacing:       10px;
 }
 
 element {
-    orientation: vertical;
-    padding: 14px 8px;
-    border-radius: 14px;
+    orientation:   vertical;
+    padding:       16px 8px 13px 8px;
+    border-radius: 15px;
+    border:        1px;
+    border-color:  transparent;
+    spacing:       9px;
+    cursor:        pointer;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color:       @fg;
 }
 
 element selected.normal {
-    background-color: @bg-alt;
-    text-color: @accent;
+    background-color: @accent-soft;
+    border-color:     @accent-rim;
+    text-color:       @accent;
 }
 
 element-icon {
-    size: 56px;
+    size:             52px;
     horizontal-align: 0.5;
+    vertical-align:   0.5;
+    background-color: transparent;
 }
 
 element-text {
     horizontal-align: 0.5;
-    text-color: inherit;
+    vertical-align:   0.5;
+    text-color:       inherit;
+    font:             "JetBrainsMono Nerd Font Propo 9.5";
+    background-color: transparent;
 }

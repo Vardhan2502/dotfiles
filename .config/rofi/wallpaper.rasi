@@ -20,11 +20,21 @@ window {
 }
 
 mainbox {
-    children: [ inputbar, listview ];
-    spacing: 14px;
+    children: [ textbox-title, listview, bottombar ];
+    spacing: 12px;
+}
+
+textbox-title {
+    expand: false;
+    content: "Wallpaper";
+    horizontal-align: 0.5;
+    text-color: @accent;
+    font: "JetBrainsMono Nerd Font Propo Bold 12";
+    padding: 2px 0px;
 }
 
 inputbar {
+    expand: false;
     padding: 8px 16px;
     border-radius: 14px;
     background-color: @bg-alt;
@@ -40,6 +50,7 @@ entry {
 }
 
 listview {
+    expand: true;
     columns: 1;
     lines: 1;
     fixed-columns: true;
@@ -70,4 +81,41 @@ element-text {
     horizontal-align: 0.5;
     text-color: inherit;
     font: "JetBrainsMono Nerd Font Propo 10";
+}
+
+bottombar {
+    orientation: horizontal;
+    expand: false;
+    spacing: 8px;
+    children: [ button-home, button-lock, button-both ];
+}
+
+button-home,
+button-lock,
+button-both {
+    expand: true;
+    padding: 9px 10px;
+    border-radius: 12px;
+    background-color: @bg-alt;
+    border: 1px;
+    border-color: #3f3f46;
+    text-color: @fg;
+    horizontal-align: 0.5;
+    cursor: pointer;
+    font: "JetBrainsMono Nerd Font Propo 10";
+}
+
+button-home {
+    content: "󰋜  Home";
+    action: "kb-custom-1";
+}
+
+button-lock {
+    content: "󰌾  Lock";
+    action: "kb-custom-2";
+}
+
+button-both {
+    content: "󰸉  Both";
+    action: "kb-custom-3";
 }
