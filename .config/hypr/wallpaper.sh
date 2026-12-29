@@ -64,12 +64,27 @@ if [ "$1" = "--restore" ]; then
 fi
 
 # Single menu: pick wallpaper + click/press Home screen (Enter/Alt+1), Lock screen (Alt+2), or Both (Alt+3)
+current=""
+[ -f "$STATE" ] && current="$(cat "$STATE")"
+
+mapfile -t files < <(
+  find "$DIR" -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | sort
+)
+
+selected_row=0
+for i in "${!files[@]}"; do
+  if [ "${files[$i]}" = "$current" ]; then
+    selected_row=$i
+    break
+  fi
+done
+
 choice=$(
-  find "$DIR" -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | sort |
-  while read -r f; do
+  for f in "${files[@]}"; do
     printf '%s\0icon\x1f%s\n' "${f#"$DIR"/}" "$f"
   done |
   rofi -dmenu -i -show-icons -p "Wallpaper" \
+    -selected-row "$selected_row" \
     -theme "$HOME/.config/rofi/wallpaper.rasi" \
     -kb-row-up "Up,Left,Control+p" \
     -kb-row-down "Down,Right,Control+n" \

@@ -12,10 +12,9 @@
   "modules-center": ["custom/home", "clock#date", "clock#time", "custom/notification"],
   "modules-right": [
     "hyprland/submap",
-    "group/volume",
-    "battery",
-    "bluetooth",
-    "network",
+    "custom/weather",
+    "custom/system",
+    "group/control",
     "custom/power"
   ],
 
@@ -50,7 +49,7 @@
     "tooltip-format": "<tt><small>{calendar}</small></tt>",
     "calendar": {
       "format": {
-        "today": "<span color='#75f1fa'><b>{}</b></span>"
+        "today": "<span color='#3B6EB5'><b>{}</b></span>"
       }
     },
     "on-click": "setsid -f gnome-calendar"
@@ -71,31 +70,57 @@
     "format": "{}",
     "escape": true,
     "tooltip": false,
-    "on-click": "$HOME/.config/waybar/musicbar.sh open"
+    "on-click": "setsid -f $HOME/.config/waybar/dropdown.py music",
+    "on-click-right": "$HOME/.config/waybar/musicbar.sh open",
+    "on-scroll-up": "$HOME/.config/waybar/musicbar.sh next",
+    "on-scroll-down": "$HOME/.config/waybar/musicbar.sh prev"
   },
 
   
     "custom/music-prev": {
-    "exec": "$HOME/.config/waybar/musicbar-listen.py btn prev",
+    "exec": "$HOME/.config/waybar/musicbtn prev",
     "format": "{}",
     "tooltip": false,
     "on-click": "$HOME/.config/waybar/musicbar.sh prev"
   },
 
   "custom/music-play": {
-    "exec": "$HOME/.config/waybar/musicbar-listen.py btn play",
+    "exec": "$HOME/.config/waybar/musicbtn play",
     "format": "{}",
     "tooltip": false,
     "on-click": "$HOME/.config/waybar/musicbar.sh toggle"
   },
 
   "custom/music-next": {
-    "exec": "$HOME/.config/waybar/musicbar-listen.py btn next",
+    "exec": "$HOME/.config/waybar/musicbtn next",
     "format": "{}",
     "tooltip": false,
     "on-click": "$HOME/.config/waybar/musicbar.sh next"
   },
 
+
+  "custom/system": {
+    "exec": "$HOME/.config/waybar/sysmon.py --waybar",
+    "return-type": "json",
+    "tooltip": false,
+    "on-click": "setsid -f $HOME/.config/waybar/dropdown.py system",
+    "on-click-right": "setsid -f ghostty -e btop"
+  },
+
+  "custom/weather": {
+    "exec": "$HOME/.config/waybar/weather.py",
+    "return-type": "json",
+    "interval": 900,
+    "signal": 8,
+    "tooltip": false,
+    "on-click": "setsid -f $HOME/.config/waybar/dropdown.py weather",
+    "on-click-right": "setsid -f sh -c '$HOME/.config/waybar/weather.py --refresh >/dev/null && pkill -RTMIN+8 waybar'"
+  },
+
+  "group/control": {
+    "orientation": "horizontal",
+    "modules": ["network", "bluetooth", "battery"]
+  },
 
   "battery": {
     "interval": 60,
@@ -107,7 +132,8 @@
     "format-icons": {
       "default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
       "charging": ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"]
-    }
+    },
+    "on-click": "setsid -f $HOME/.config/waybar/dropdown.py control"
   },
 
   "bluetooth": {
@@ -115,11 +141,11 @@
     "format-on": "󰂯",
     "format-off": "󰂲",
     "format-disabled": "󰂲",
-    "format-connected": "󰂱 {num_connections}",
+    "format-connected": "󰂱",
     "tooltip-format": "{controller_alias}\t{controller_address}",
     "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
     "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
-    "on-click": "kitty --title=bluetui -e bluetui"
+    "on-click": "setsid -f $HOME/.config/waybar/dropdown.py control"
   },
 
   "network": {
@@ -131,13 +157,13 @@
     "tooltip-format-ethernet": "{ifname}",
     "tooltip-format-disconnected": "Disconnected",
     "max-length": 50,
-    "on-click": "kitty --title=nmtui -e nmtui"
+    "on-click": "setsid -f $HOME/.config/waybar/dropdown.py control"
   },
 
   "custom/power": {
     "format": "⏻",
     "tooltip": false,
-    "on-click": "setsid -f $HOME/.config/waybar/powermenu.sh"
+    "on-click": "setsid -f $HOME/.config/waybar/dropdown.py power"
   },
 
   "pulseaudio": {
@@ -146,19 +172,20 @@
     "format-icons": {
       "default": ["󰕿", "󰖀", "󰕾"]
     },
-    "scroll-step": 1,
+    "scroll-step": 2,
     "ignored-sinks": ["Easy Effects Sink"],
-    "on-click": "pavucontrol"
+    "tooltip": false,
+    "on-click": "setsid -f $HOME/.config/waybar/dropdown.py sound",
+    "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
   },
 
-  "pulseaudio/slider": {
-    "min": 0,
-    "max": 100,
-    "orientation": "horizontal"
-  },
-
-  "group/volume": {
-    "orientation": "horizontal",
-    "modules": ["pulseaudio", "pulseaudio/slider"]
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "{percent}% {icon}",
+    "format-icons": ["󰃞", "󰃟", "󰃝", "󰃠"],
+    "tooltip": false,
+    "on-scroll-up": "brightnessctl set +5%",
+    "on-scroll-down": "brightnessctl set 5%-",
+    "on-click": "setsid -f $HOME/.config/waybar/dropdown.py brightness"
   }
 }

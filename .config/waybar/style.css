@@ -1,171 +1,241 @@
-@define-color highlight rgba(117, 241, 250, 1);
-@define-color dark-9 rgba(24, 24, 27, 1);
-@define-color dark-8 rgba(39, 39, 42, 1);
-@define-color dark-7 rgba(63, 63, 70, 1);
-@define-color dark-6 rgba(82, 82, 91, 1);
-@define-color dark-5 rgba(113, 113, 122, 1);
+@define-color powder-blue #8DB9F0;
+@define-color powder-blue-hover #74A8E8;
+@define-color powder-blue-deep #2B5DA3;
+@define-color lavender rgba(226, 226, 247, 0.90);
+@define-color lavender-hover rgba(214, 222, 247, 0.96);
+@define-color border-blue rgba(141, 185, 240, 0.65);
+@define-color peach #F5B69E;
+@define-color peach-hover #EE9F82;
+@define-color peach-soft rgba(245, 182, 158, 0.50);
+@define-color indigo #1D1C35;
+@define-color indigo-deep #35325C;
+@define-color indigo-muted #4A496B;
+@define-color danger #C95B63;
 
 * {
-  /* `otf-font-awesome` is required to be installed for icons */
   font-family: JetBrainsMono Nerd Font Propo;
   font-size: 13px;
   min-height: 0;
 }
 
-/* bar itself is invisible, only the pills show */
+/* bar itself is invisible, only frosted capsule pills show */
 window#waybar {
   background: transparent;
-  color: white;
+  color: @indigo;
 }
 
-/* every module is its own pill */
+/* every module is a crisp lavender capsule with a powder-blue rim */
 #workspaces,
 #music,
 #clock,
 #submap,
-#battery,
-#bluetooth,
-#network,
+#control,
+#custom-system,
+#custom-weather,
+#pulseaudio,
+#backlight,
 #cpu,
 #memory,
 #custom-home,
 #custom-notification,
-#custom-power,
-#volume {
-  border-radius: 12px;
-  padding: 0px 12px;
-  background: @dark-8;
+#custom-power {
+  border-radius: 999px;
+  padding: 0px 14px;
+  background: @lavender;
+  border: 1px solid @border-blue;
+  color: @indigo;
   margin: 3px 4px;
+  box-shadow: none;
 }
 
-/* workspaces: the container is the pill, buttons sit inside */
+/* sunset-peach power button; other anchor pills match the lavender theme */
+#custom-home {
+  font-weight: 700;
+  padding: 0px 13px;
+}
+
+#custom-weather {
+  font-weight: 600;
+}
+
+#custom-system {
+  padding: 0px 10px;
+}
+
+#custom-power {
+  background: @peach;
+  border-color: rgba(255, 255, 255, 0.55);
+  color: @indigo;
+  font-weight: 700;
+  padding: 0px 13px;
+}
+
+#custom-power:hover {
+  background: @peach-hover;
+}
+
+/* unified control pill: wifi, bluetooth, battery inside one capsule */
+#control {
+  padding: 0px 6px;
+}
+
+#control #network,
+#control #bluetooth,
+#control #battery {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: @indigo;
+  margin: 0;
+  padding: 0px 7px;
+  border-radius: 0;
+}
+
+#control #network {
+  padding-left: 9px;
+  color: @indigo;
+  font-weight: 600;
+}
+
+#control #bluetooth {
+  color: @indigo;
+  font-weight: 600;
+}
+
+#control #battery {
+  padding-right: 9px;
+  font-weight: 600;
+}
+
+/* workspaces: capsule with deep-indigo active chip */
 #workspaces {
-  padding: 0px 4px;
+  padding: 0px 5px;
 }
 
 #workspaces button {
-  padding: 0px 8px;
+  padding: 0px 9px;
   margin: 4px 2px;
   background: transparent;
-  border-radius: 8px;
-  color: white;
+  border-radius: 999px;
+  color: @indigo-muted;
+  font-weight: 600;
 }
 
 #workspaces button:hover {
-  background: @dark-7;
+  background: rgba(141, 185, 240, 0.42);
+  color: @indigo;
   box-shadow: none;
 }
 
 #workspaces button.active {
-  background: @highlight;
-  color: black;
+  background: @indigo-deep;
+  color: #F5F4FC;
   font-weight: 700;
 }
 
 #workspaces button.urgent {
-  background: rgba(227, 81, 73, 1);
-  color: black;
+  background: @peach;
+  color: @indigo;
 }
 
 #submap {
-  background: rgba(227, 81, 73, 1);
-  color: black;
+  background: @peach;
+  border-color: @peach-hover;
+  color: @indigo;
+  font-weight: 700;
 }
 
-/* hover feedback on clickable pills */
+/* hover feedback on lavender pills */
 #clock:hover,
-#bluetooth:hover,
-#network:hover,
-#cpu:hover,
-#memory:hover,
+#control:hover,
 #custom-home:hover,
+#custom-system:hover,
+#custom-weather:hover,
 #custom-notification:hover,
-#custom-power:hover {
-  background: @dark-7;
-}
-
-#pulseaudio-slider {
-  padding: 0px;
-  margin: 0px;
-  margin-left: 8px;
-}
-
-#pulseaudio-slider slider {
-  all: unset;
-  min-height: 0;
-  min-width: 0;
-  opacity: 0;
-  background-image: none;
-  border: none;
-  box-shadow: none;
-}
-
-#pulseaudio-slider trough {
-  min-height: 6px;
-  min-width: 50px;
-  border-radius: 5px;
-  background: @dark-7;
-}
-
-#pulseaudio-slider highlight {
-  min-width: 10px;
-  border-radius: 5px;
-  background: @highlight;
+#pulseaudio:hover,
+#backlight:hover,
+#cpu:hover,
+#memory:hover {
+  background: @lavender-hover;
+  border-color: @powder-blue;
 }
 
 tooltip {
-  background: @dark-9;
-  border-radius: 8px;
+  background: rgba(226, 226, 247, 0.96);
+  border: 1px solid @powder-blue;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(29, 28, 53, 0.20);
 }
 
 tooltip label {
-  color: white;
+  color: @indigo;
 }
 
-/* battery warnings */
-#battery.warning:not(.charging) {
-  background: rgba(240, 160, 40, 1);
-  color: black;
+/* battery states */
+#control #battery.charging {
+  color: @powder-blue-deep;
 }
 
-#battery.critical:not(.charging) {
-  background: rgba(227, 81, 73, 1);
-  color: black;
+#control #battery.warning:not(.charging) {
+  background: @peach;
+  color: @indigo;
+  border-radius: 999px;
+  margin: 4px 0px;
+  padding: 0px 9px;
+  font-weight: 700;
+}
+
+#control #battery.critical:not(.charging) {
+  background: @danger;
+  color: #ffffff;
+  border-radius: 999px;
+  margin: 4px 0px;
+  padding: 0px 9px;
+  font-weight: 700;
 }
 
 /* the group box itself is invisible, so nothing is left when the modules hide */
 #music {
   background: transparent;
+  border: none;
+  box-shadow: none;
   padding: 0;
   margin: 0;
   border-radius: 0;
 }
 
-/* title and buttons together form one pill */
+/* title and buttons together form one capsule */
 #custom-music-title,
 #custom-music-prev,
 #custom-music-play,
 #custom-music-next {
-  background: @dark-8;
+  background: @lavender;
+  color: @indigo;
+  border-top: 1px solid @border-blue;
+  border-bottom: 1px solid @border-blue;
   margin: 3px 0px;
   padding: 0px 6px;
+  box-shadow: none;
 }
 
 #custom-music-title {
   min-width: 190px;
   margin-left: 4px;
-  padding-left: 14px;
-  border-radius: 12px 0px 0px 12px;
+  padding-left: 16px;
+  border-left: 1px solid @border-blue;
+  border-radius: 999px 0px 0px 999px;
+  font-weight: 600;
 }
 
 #custom-music-next {
   margin-right: 4px;
-  padding-right: 14px;
-  border-radius: 0px 12px 12px 0px;
+  padding-right: 16px;
+  border-right: 1px solid @border-blue;
+  border-radius: 0px 999px 999px 0px;
 }
 
 #custom-music-prev:hover,
 #custom-music-play:hover,
 #custom-music-next:hover {
-  color: @highlight;
+  color: @powder-blue-deep;
 }

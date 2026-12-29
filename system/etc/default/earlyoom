@@ -1,0 +1,2 @@
+# Early OOM killer (safe for Hyprland when apps share wayland-wm@hyprland.desktop.service)
+EARLYOOM_ARGS="-r 3600 -m 6,3 -s 10,5 --avoid '^(Hyprland|start-hyprland|Xwayland|waybar|swaync|dbus-broker|systemd|sddm|pipewire|wireplumber|sshd)$' --prefer '^(Isolated Web Co|Web Content|chrome|chromium|java|clang|rustc|cc1plus|node)$'"

@@ -37,7 +37,7 @@ hl.monitor({
 -- Set programs that you use
 local terminal    = "ghostty"
 local fileManager = "nemo"
-local browser = "zen-browser"
+local browser = "firefox"
 local launcher        = "rofi -show drun -show-icons -theme " .. os.getenv("HOME") .. "/.config/rofi/appgrid.rasi"
 
 -------------------
@@ -46,9 +46,8 @@ local launcher        = "rofi -show drun -show-icons -theme " .. os.getenv("HOME
 
 hl.on("hyprland.start", function()
   hl.exec_cmd("waybar")
-  hl.exec_cmd("eww open music")
   hl.exec_cmd("sh -c '$HOME/.config/hypr/wallpaper.sh --restore'")
-    hl.exec_cmd("python3 /home/vardhan/.config/eww/lyrics.py")
+  hl.exec_cmd("python3 /home/vardhan/.config/eww/lyrics.py")
   hl.exec_cmd("$HOME/.config/waybar/batterywarn.sh")
 end)
 
@@ -75,6 +74,7 @@ end)
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
+hl.env("LIBVA_DRIVER_NAME", "iHD")
 
 
 -----------------------
@@ -109,8 +109,8 @@ hl.config({
         border_size = 3,
 
         col = {
-            active_border   = { colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 45 },
-            inactive_border = "rgba(595959aa)",
+            active_border   = { colors = {"rgba(8db9f0ee)", "rgba(f5b69eee)"}, angle = 45 },
+            inactive_border = "rgba(e9e8f855)",
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -138,10 +138,14 @@ hl.config({
         },
 
         blur = {
-            enabled   = true,
-            size      = 3,
-            passes    = 1,
-            vibrancy  = 0.1696,
+            enabled    = true,
+            xray       = true,
+            size       = 6,
+            passes     = 2,
+            noise      = 0.0117,
+            contrast   = 0.92,
+            brightness = 0.92,
+            vibrancy   = 0.35,
         },
     },
 
@@ -388,6 +392,35 @@ hl.window_rule({
 
     move  = "20 monitor_h-120",
     float = true,
+})
+
+-- Frosted glass blur for Waybar, dropdowns, and SwayNC
+hl.layer_rule({
+    name  = "blur-waybar",
+    match = { namespace = "^waybar$" },
+    blur  = true,
+    ignore_alpha = 0.5,
+})
+
+hl.layer_rule({
+    name  = "blur-waybar-dropdown",
+    match = { namespace = "^waybar-dropdown$" },
+    blur  = true,
+    ignore_alpha = 0.2,
+})
+
+hl.layer_rule({
+    name  = "blur-swaync",
+    match = { namespace = "^swaync-(control-center|notification-window)$" },
+    blur  = true,
+    ignore_alpha = 0.2,
+})
+
+hl.layer_rule({
+    name  = "blur-rofi",
+    match = { namespace = "^rofi$" },
+    blur  = true,
+    ignore_alpha = 0.2,
 })
 
 -- HyprMod managed settings

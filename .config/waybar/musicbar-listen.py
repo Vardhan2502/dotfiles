@@ -60,7 +60,7 @@ def run_title():
             write_state(status, active)
             last_state = st_tuple
         if not active or not text:
-            out = ""
+            out = "Press play to start"
         elif len(text) <= WIDTH:
             out = text
         else:
@@ -136,10 +136,32 @@ def run_title():
         if running:
             time.sleep(2.0)
 
+def _open_state_inotify():
+    """Return an inotify fd watching STATE_FILE's parent dir, or None on fallback."""
+    try:
+        import ctypes
+        libc = ctypes.CDLL("libc.so.6", use_errno=True)
+        fd = libc.inotify_init1(0x80000 | 0x800)  # IN_CLOEXEC | IN_NONBLOCK
+        if fd < 0:
+            return None
+        # IN_CLOSE_WRITE | IN_MOVED_TO | IN_CREATE | IN_DELETE
+        mask = 0x00000008 | 0x00000080 | 0x00000100 | 0x00000200
+        wd = libc.inotify_add_watch(fd, RT.encode("utf-8"), mask)
+        if wd < 0:
+            os.close(fd)
+            return None
+        return fd
+    except Exception:
+        return None
+
+
 def run_btn(which: str):
     last_mtime = None
     last_out = None
-    while running:
+    state_name = os.path.basename(STATE_FILE).encode("utf-8")
+
+    def emit_current():
+        nonlocal last_mtime, last_out
         try:
             st = os.stat(STATE_FILE)
             if st.st_mtime_ns != last_mtime:
@@ -166,7 +188,36 @@ def run_btn(which: str):
                 last_out = ""
         except Exception:
             pass
-        time.sleep(0.25)
+
+    emit_current()
+    infd = _open_state_inotify()
+    try:
+        while running:
+            if infd is None:
+                time.sleep(1.0)
+                emit_current()
+                continue
+            try:
+                r, _, _ = select.select([infd], [], [], 2.0)
+            except (OSError, ValueError):
+                break
+            if not running:
+                break
+            if r:
+                try:
+                    buf = os.read(infd, 4096)
+                except BlockingIOError:
+                    continue
+                except OSError:
+                    break
+                if state_name in buf:
+                    emit_current()
+    finally:
+        if infd is not None:
+            try:
+                os.close(infd)
+            except OSError:
+                pass
 
 if len(sys.argv) >= 2 and sys.argv[1] == "title":
     run_title()

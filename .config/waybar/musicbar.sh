@@ -22,7 +22,13 @@ active() {
 case "$1" in
   prev)   pick; pc previous ;;
   next)   pick; pc next ;;
-  toggle) pick; pc play-pause ;;
+  toggle)
+    pick
+    if [ -n "$PL" ]; then
+      pc play-pause
+    else
+      setsid -f zen-browser https://music.apple.com >/dev/null 2>&1
+    fi ;;
   open)
     pick
     t=$(pc metadata xesam:title 2>/dev/null)

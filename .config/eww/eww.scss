@@ -3,11 +3,11 @@ window, .background {
 }
 
 .card {
-  background-color: rgba(39, 39, 42, 0.65);
-  border: 1px solid rgba(63, 63, 70, 0.8);
-  border-radius: 20px;
+  background-color: rgba(226, 226, 247, 0.90);
+  border: 1.5px solid rgba(141, 185, 240, 0.72);
+  border-radius: 22px;
   padding: 12px 16px;
-  color: white;
+  color: #1D1C35;
   font-family: "JetBrainsMono Nerd Font Propo";
   font-size: 13px;
 }
@@ -22,31 +22,30 @@ window, .background {
   background-image: url('/home/vardhan/.local/share/icons/music.png');
 }
 
-.title  { font-weight: bold; }
-.artist { color: #d4d4d8; }
-.album  { color: #71717a; font-size: 11px; }
-.time   { color: #a1a1aa; font-size: 11px; }
+.title  { font-weight: bold; color: #1D1C35; }
+.artist { color: #3A395B; }
+.album  { color: #5E5D82; font-size: 11px; }
+.time   { color: #4A496B; font-size: 11px; }
 
 .bar trough {
   min-height: 6px;
-  border-radius: 5px;
-  background-color: rgba(63, 63, 70, 0.8);
+  border-radius: 999px;
+  background-color: rgba(53, 50, 92, 0.16);
 }
 
 .bar highlight {
-  border-radius: 5px;
-  background-color: #75f1fa;
+  border-radius: 999px;
+  background-color: #8DB9F0;
 }
 
 .bar slider {
-    all: unset;
+  all: unset;
   min-width: 0;
   min-height: 0;
   background-image: none;
   background-color: transparent;
   border: none;
   box-shadow: none;
-
 }
 
 .bar:hover slider {
@@ -54,23 +53,26 @@ window, .background {
   min-height: 12px;
   margin: -3px;
   border-radius: 100%;
-  background-color: #75f1fa;
+  background-color: #F5B69E;
+  border: 2px solid #FFFFFF;
 }
 
 button {
   background-image: none;
-  background-color: rgba(63, 63, 70, 0.6);
-  border: none;
+  background-color: rgba(248, 248, 255, 0.82);
+  border: 1px solid rgba(141, 185, 240, 0.45);
   box-shadow: none;
-  border-radius: 10px;
+  border-radius: 999px;
   padding: 2px 10px;
-  color: white;
+  color: #1D1C35;
 }
 
 button:hover {
-  background-color: rgba(82, 82, 91, 0.8);
-  color: #75f1fa;
+  background-color: #8DB9F0;
+  border-color: #8DB9F0;
+  color: #1D1C35;
 }
+
 .lyr-bg {
   background-size: cover;
   background-position: center;
