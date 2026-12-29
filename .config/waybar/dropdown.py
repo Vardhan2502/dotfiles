@@ -42,7 +42,7 @@ window#backdrop {
   border-radius: 20px;
   padding: 10px;
   color: #1D1C35;
-  font-family: "JetBrainsMono Nerd Font Propo", monospace;
+  font-family: "Google Sans Flex", "Symbols Nerd Font", "Noto Color Emoji", sans-serif;
   font-size: 13px;
   box-shadow: 0 16px 40px rgba(29, 28, 53, 0.24);
 }
@@ -103,7 +103,7 @@ button.menu-item {
   padding: 8px 10px;
   margin: 1px 0;
   color: #23233A;
-  font-family: "JetBrainsMono Nerd Font Propo", monospace;
+  font-family: "Google Sans Flex", "Symbols Nerd Font", "Noto Color Emoji", sans-serif;
   font-size: 13px;
   font-weight: 400;
 }

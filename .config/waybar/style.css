@@ -13,7 +13,7 @@
 @define-color danger #C95B63;
 
 * {
-  font-family: JetBrainsMono Nerd Font Propo;
+  font-family: "Google Sans Flex", "Symbols Nerd Font", "Noto Color Emoji", sans-serif;
   font-size: 13px;
   min-height: 0;
 }

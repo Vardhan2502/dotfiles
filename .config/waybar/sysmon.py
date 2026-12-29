@@ -2,7 +2,7 @@
 """Zero-fork system telemetry collector for Waybar pill and live Cairo dropdown.
 
 Usage:
-  sysmon.py --waybar   Stream Waybar JSON continuously (2s interval, 0 forks/s)
+  sysmon.py --waybar   Stream Waybar JSON continuously (3s interval, 0 forks/s)
   sysmon.py --json     Print one snapshot + history as JSON
 """
 
@@ -108,16 +108,6 @@ def _usage_color(pct):
     return COL_BLUE
 
 
-def _temp_color(temp_c):
-    if temp_c is None:
-        return COL_ICON
-    if temp_c >= 82:
-        return COL_DANGER
-    if temp_c >= 68:
-        return COL_PEACH
-    return COL_BLUE
-
-
 def sparkline(values, length=SPARK_PILL_LEN, max_val=100.0):
     if not values:
         return SPARK_CHARS[0] * length
@@ -165,14 +155,19 @@ def load_history():
 
 
 def save_history(data):
+    tmp = f"{HISTORY_FILE}.tmp"
     try:
-        os.makedirs(RT_DIR, exist_ok=True)
-        tmp = f"{HISTORY_FILE}.tmp"
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(data, f, separators=(",", ":"))
         os.replace(tmp, HISTORY_FILE)
     except OSError:
-        pass
+        try:
+            os.makedirs(RT_DIR, exist_ok=True)
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(data, f, separators=(",", ":"))
+            os.replace(tmp, HISTORY_FILE)
+        except OSError:
+            pass
 
 
 class SysCollector:
@@ -214,23 +209,26 @@ class SysCollector:
                 if isinstance(vals, list):
                     setattr(self, attr, [float(x) for x in vals[-HISTORY_LEN:]])
 
-    def _read_cpu_raw(self):
+    def _read_cpu_raw(self, total_only=False):
         total = None
         cores = []
         txt = _read_text("/proc/stat") or ""
         for line in txt.splitlines():
-            if line.startswith("cpu"):
-                parts = line.split()
-                name = parts[0]
-                nums = [int(x) for x in parts[1:9]]
-                while len(nums) < 8:
-                    nums.append(0)
-                idle = nums[3] + nums[4]
-                tot = sum(nums)
-                if name == "cpu":
-                    total = (tot, idle)
-                else:
-                    cores.append((tot, idle))
+            if not line.startswith("cpu"):
+                break
+            parts = line.split()
+            name = parts[0]
+            nums = [int(x) for x in parts[1:9]]
+            while len(nums) < 8:
+                nums.append(0)
+            idle = nums[3] + nums[4]
+            tot = sum(nums)
+            if name == "cpu":
+                total = (tot, idle)
+                if total_only:
+                    break
+            else:
+                cores.append((tot, idle))
         return total, cores
 
     def _read_cpu_freq_ghz(self):
@@ -244,16 +242,23 @@ class SysCollector:
         return (sum(vals) / len(vals)) / 1_000_000.0
 
     def _read_mem(self):
+        needed = ("MemTotal", "MemAvailable", "MemFree", "SwapTotal", "SwapFree")
         info = {}
         txt = _read_text("/proc/meminfo") or ""
         for line in txt.splitlines():
-            parts = line.split()
-            if len(parts) >= 2:
-                key = parts[0].rstrip(":")
-                try:
-                    info[key] = int(parts[1])  # KiB
-                except ValueError:
-                    pass
+            colon = line.find(":")
+            if colon == -1:
+                continue
+            key = line[:colon]
+            if key in needed:
+                parts = line[colon + 1 :].split()
+                if parts:
+                    try:
+                        info[key] = int(parts[0])  # KiB
+                    except ValueError:
+                        pass
+                if len(info) == len(needed):
+                    break
         total_kb = info.get("MemTotal", 0)
         avail_kb = info.get("MemAvailable", info.get("MemFree", 0))
         used_kb = max(0, total_kb - avail_kb)
@@ -391,7 +396,7 @@ class SysCollector:
 
     def sample(self, include_procs=False, record_history=True, minimal=False):
         now = time.monotonic()
-        total, cores = self._read_cpu_raw()
+        total, cores = self._read_cpu_raw(total_only=minimal)
         cpu_pct = 0.0
         core_pcts = [0.0] * len(cores)
         if total and self.prev_cpu_total:
@@ -477,9 +482,6 @@ class SysCollector:
             f"<span color='{COL_ICON}'>󰍛</span>"
             f"<span color='{mem_col}'>{mem:.0f}%</span>",
         ]
-        if temp is not None:
-            tcol = _temp_color(temp)
-            parts.append(f"<span color='{tcol}'>{temp:.0f}°</span>")
 
         cls = "normal"
         if cpu >= 85 or mem >= 90 or (temp is not None and temp >= 82):
